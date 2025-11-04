@@ -1,0 +1,57 @@
+{
+  "info": {
+    "name": "Books Crawler API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Root",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {"raw": "http://localhost:8000/", "protocol": "http", "host": ["localhost"], "port": "8000", "path": [""]}
+      }
+    },
+    {
+      "name": "List Books",
+      "request": {
+        "method": "GET",
+        "header": [{"key": "X-API-Key", "value": "dev-key-1"}],
+        "url": {
+          "raw": "http://localhost:8000/books?category=Travel&min_price=10&max_price=30&rating=4&sort_by=price&page=1&page_size=20",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["books"],
+          "query": [
+            {"key": "category", "value": "Travel"},
+            {"key": "min_price", "value": "10"},
+            {"key": "max_price", "value": "30"},
+            {"key": "rating", "value": "4"},
+            {"key": "sort_by", "value": "price"},
+            {"key": "page", "value": "1"},
+            {"key": "page_size", "value": "20"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Book by ID",
+      "request": {
+        "method": "GET",
+        "header": [{"key": "X-API-Key", "value": "dev-key-1"}],
+        "url": {"raw": "http://localhost:8000/books/{{book_id}}", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["books", "{{book_id}}"]}
+      }
+    },
+    {
+      "name": "Recent Changes",
+      "request": {
+        "method": "GET",
+        "header": [{"key": "X-API-Key", "value": "dev-key-1"}],
+        "url": {"raw": "http://localhost:8000/changes?limit=50", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["changes"], "query": [{"key": "limit", "value": "50"}]}
+      }
+    }
+  ]
+}
+
+
